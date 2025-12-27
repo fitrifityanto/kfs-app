@@ -10,7 +10,7 @@ export async function GET() {
         Authorization: `users API-Key ${API_KEY}`,
       },
       // Cache selama 1 hari (86400 detik)
-      next: { revalidate: 86400 },
+      next: { revalidate: 86400, tags: ["products"] },
     });
 
     const data = await res.json();

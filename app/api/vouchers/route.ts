@@ -10,7 +10,7 @@ export async function GET() {
         Authorization: `users API-Key ${API_KEY}`,
       },
       // Revalidasi setiap jam agar tetap update jika ada perubahan mendadak
-      next: { revalidate: 3600 },
+      next: { revalidate: 3600, tags: ["vouchers"] },
     });
 
     const data = await res.json();
